@@ -28,7 +28,7 @@ project_license:
   # > https://spdx.org/licenses
   #      https://github.com/spdx/license-list-data/tree/main
   choices:
-    None: ''
+    None: ""
     # > https://spdx.org/licenses/MIT.html
     #      https://github.com/spdx/license-list-data/blob/main/text/MIT.txt
     MIT: MIT
@@ -72,7 +72,7 @@ lang_shell_enabled:
 lang_shell_type:
   help: Which shell will the project target?
   type: str
-  when: '{{ lang_shell_enabled }}'
+  when: "{{ lang_shell_enabled }}"
   choices:
     mixed: mixed
     ash: ash
@@ -117,9 +117,9 @@ git_ecosystem:
   help: Which git ecosystem will your project use?
   type: str
   choices:
-    none: ''
+    none: ""
     github: github
-  default: ''
+  default: ""
 
 git_ecosystem_username:
   help: What is your git ecosystem username?
@@ -138,4 +138,4 @@ dev_container_enabled:
 dev_container_use_hermes:
   help: Would you like to use use hermes (https://github.com/georglauterbach/hermes) in the Development Container (as a Development Container Feature)?
   type: bool
-  when: '{{ dev_container_enabled }}'
+  when: "{{ dev_container_enabled }}"
