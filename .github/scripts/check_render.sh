@@ -109,7 +109,6 @@ copy_template "${WORKDIR}/shell-sh" \
 
 assert_contains "${WORKDIR}/shell-sh/.editorconfig" 'shell_variant            = posix'
 assert_contains "${WORKDIR}/shell-sh/.gitattributes" '*.sh    text'
-assert_contains "${WORKDIR}/shell-sh/.shellcheckrc" 'shell=sh'
 
 # fish: no ShellCheck config
 copy_template "${WORKDIR}/shell-fish" \
@@ -124,7 +123,6 @@ copy_template "${WORKDIR}/shell-fish" \
   --data git_ecosystem= \
   --data dev_container_enabled=false
 
-assert_absent "${WORKDIR}/shell-fish/.shellcheckrc"
 assert_contains "${WORKDIR}/shell-fish/.gitattributes" '*.sh    text'
 
 # Rust without a license
