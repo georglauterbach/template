@@ -16,16 +16,10 @@ words:
   - backpressure
   - cooldown
   - debuggee
-  - foldable
-  - foldables
-  - keepalive
-  - lockscreen
-  - recognised
-  - unrecognised
+  - denylist
   - unrequested
   - unsanitized
   - worktree
-  - worktrees
 
 ignoreWords:
   # names
@@ -34,10 +28,12 @@ ignoreWords:
   - georglauterbach
 
   # Rust
+  - Cargo
   - clippy
   - lldb
   - rustc
   - rustdoc
+  - rustfmt
   - rustup
 
   # Shell
@@ -45,30 +41,7 @@ ignoreWords:
   - shopt
   - errexit
 
-  # Python
-  - pyproject
-  - pytest
-  - ruff
-  - SCRIPTDIR
-
-  # Acronyms
-  - PKCS11
-
-  # Tooling
+  # general technical terms
   - containerfile
-  - Containerfiles
-  - endfor
-  - envops
-  - justfile
-  - lstrip
-  - nodev
-  - nosuid
-  - pathlib
-  - shellcheck
-  - shfmt
-  - splitlines
-  - startswith
-  - strftime
+  - containerfiles
   - tmpfs
-  - trixie
-  - zizmor

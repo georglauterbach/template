@@ -1,2 +1,6 @@
 ---
-ignoreWords: []
+ignoreWords:
+  - trixie
+  - endfor
+  - nosuid
+  - nodev

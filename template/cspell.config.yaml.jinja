@@ -9,25 +9,17 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
-{% if lang_shell_enabled %}
   - bash
-{% endif %}
 
 words:
   - allowlist
   - backpressure
   - cooldown
   - debuggee
-  - foldable
-  - foldables
-  - keepalive
-  - lockscreen
-  - recognised
-  - unrecognised
+  - denylist
   - unrequested
   - unsanitized
   - worktree
-  - worktrees
 
 ignoreWords:
   # names
@@ -36,77 +28,19 @@ ignoreWords:
   - georglauterbach
 
   # Rust
+  - Cargo
   - clippy
   - lldb
   - rustc
   - rustdoc
+  - rustfmt
   - rustup
 
   # Shell
   - pipefail
   - shopt
-  - errexit
 
-  # Python
-  - pyproject
-  - pytest
-  - ruff
-  - SCRIPTDIR
-
-  # Acronyms
-  - PKCS11
-
-  # Miscellaneous
-  - acpi
-  - agentic
-  - awww
-  - bindsym
-  - btop
-  - buildx
-  - bwrap
+  # general technical terms
   - containerfile
-  - coolors
-  - gamemode
-  - everforest
-  - evergruv
-  - flyline
-  - gitui
-  - gsettings
-  - herdr
-  - justfile
-  - libbash
-  - libflyline
-  - lightctl
-  - nodev
-  - nosuid
-  - patchelf
-  - pipewire
-  - powerprofilesctl
-  - ptyxis
-  - reflog
-  - rofi
-  - rtkit
-  - satty
-  - scdoc
-  - shellcheck
-  - shfmt
-  - shikane
-  - shikanectl
-  - swayfx
-  - swayidle
-  - swayimg
-  - swaylock
-  - swaymsg
-  - swaync
-  - swaynotificationcenter
+  - containerfiles
   - tmpfs
-  - waybar
-  - wdisplays
-  - wireplumber
-  - wleave
-  - wlsunset
-  - wpctl
-  - xwayland
-  - yaru
-  - yazi
-  - zizmor
