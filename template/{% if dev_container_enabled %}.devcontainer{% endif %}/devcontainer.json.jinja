@@ -1,6 +1,6 @@
 {% set ns = namespace(features=[]) %}
 {% if dev_container_use_hermes %}
-{% set ns.features = ns.features + ['ghcr.io/georglauterbach/dev-container-features/hermes:18.0.0'] %}
+{% set ns.features = ns.features + ['ghcr.io/georglauterbach/dev-container-features/hermes:18.1.0'] %}
 {% endif %}
 {% if lang_rust_enabled %}
 {% set ns.features = ns.features + ['ghcr.io/georglauterbach/dev-container-features/lang-rust:0.5'] %}
