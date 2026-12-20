@@ -9,7 +9,13 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+{% if lang_rust_enabled %}
+  - rust
+  - rust-crates
+{% endif %}
+{% if lang_sh_enabled %}
   - bash
+{% endif %}
 
 words:
   - allowlist
@@ -27,6 +33,12 @@ ignoreWords:
   - lauterbach
   - georglauterbach
 
+  # general technical terms
+  - containerfile
+  - containerfiles
+  - tmpfs
+{% if lang_rust_enabled %}
+
   # Rust
   - Cargo
   - clippy
@@ -35,12 +47,10 @@ ignoreWords:
   - rustdoc
   - rustfmt
   - rustup
+{% endif %}
+{% if lang_sh_enabled %}
 
   # Shell
   - pipefail
   - shopt
-
-  # general technical terms
-  - containerfile
-  - containerfiles
-  - tmpfs
+{% endif %}
