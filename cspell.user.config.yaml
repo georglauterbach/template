@@ -4,3 +4,4 @@ ignoreWords:
   - endfor
   - nosuid
   - nodev
+  - pipx
