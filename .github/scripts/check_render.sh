@@ -10,14 +10,12 @@ WORKDIR="$(mktemp -d)"
 readonly ROOT WORKDIR
 trap 'rm -rf "${WORKDIR}"' EXIT
 
-fail()
-{
+fail() {
   printf 'check_render: %s\n' "${*}" >&2
   exit 1
 }
 
-copy_template()
-{
+copy_template() {
   local dest="${1}"
   shift
 
@@ -25,27 +23,23 @@ copy_template()
     || fail "copier copy failed for ${dest}"
 }
 
-assert_file()
-{
+assert_file() {
   local path="${1}"
   [[ -f "${path}" ]] || fail "missing file ${path}"
 }
 
-assert_contains()
-{
+assert_contains() {
   local path="${1}"
   local needle="${2}"
   grep -Fq "${needle}" "${path}" || fail "${path} does not contain: ${needle}"
 }
 
-assert_absent()
-{
+assert_absent() {
   local path="${1}"
   [[ ! -e "${path}" ]] || fail "unexpected path ${path}"
 }
 
-assert_rejected()
-{
+assert_rejected() {
   local message="${1}"
   shift
 
@@ -59,8 +53,7 @@ assert_rejected()
   assert_contains "${WORKDIR}/rejected.err" "${message}"
 }
 
-check_rust()
-(
+check_rust() (
   cd "${1}"
   cargo fmt --all --check
   cargo clippy --quiet --workspace --all-targets --all-features -- -D warnings
