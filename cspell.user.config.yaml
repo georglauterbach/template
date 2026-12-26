@@ -1,7 +1,11 @@
 ---
 ignoreWords:
-  - trixie
+  - codz
   - endfor
   - nosuid
   - nodev
   - pipx
+  - pycache
+  - pytest
+  - trixie
+  - venv
