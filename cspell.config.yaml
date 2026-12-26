@@ -1,14 +1,13 @@
 ---
 version: '0.2'
 
-import: [ cspell.user.config.yaml ]
-
 ignorePaths: []
 
 dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+  - rust
   - bash
 
 words:
@@ -27,6 +26,13 @@ ignoreWords:
   - lauterbach
   - georglauterbach
 
+  # general technical terms
+  - containerfile
+  - containerfiles
+  - SCRIPTDIR
+  - shellcheck
+  - tmpfs
+
   # Rust
   - Cargo
   - clippy
@@ -38,11 +44,19 @@ ignoreWords:
   - rustup
 
   # Shell
-  - pipefail
-  - shopt
   - errexit
+  - pipefail
+  - scriptdir
+  - shellcheck
+  - shopt
 
-  # general technical terms
-  - containerfile
-  - containerfiles
-  - tmpfs
+  # Python
+  - codz
+  - pycache
+  - pytest
+  - venv
+
+  # Dev Container
+  - nodev
+  - nosuid
+  - trixie

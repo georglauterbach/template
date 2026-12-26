@@ -36,8 +36,6 @@ ignoreWords:
   # general technical terms
   - containerfile
   - containerfiles
-  - SCRIPTDIR
-  - shellcheck
   - tmpfs
 {% if lang_rust_enabled %}
 
@@ -54,9 +52,11 @@ ignoreWords:
 {% if lang_shell_enabled %}
 
   # Shell
-  - pipefail
-  - shopt
   - errexit
+  - pipefail
+  - scriptdir
+  - shellcheck
+  - shopt
 {% endif %}
 {% if lang_python_enabled %}
 
