@@ -9,6 +9,13 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+{% if lang_container_enabled %}
+  - docker
+{% endif %}
+{% if lang_python_enabled %}
+  - python
+  - python-common
+{% endif %}
 {% if lang_rust_enabled %}
   - rust
   - rust-crates
@@ -36,7 +43,24 @@ ignoreWords:
   # general technical terms
   - containerfile
   - containerfiles
+  - scriptdir  # here because they are in .editorconfig
+  - shellcheck # here because they are in .editorconfig
   - tmpfs
+{% if dev_container_enabled %}
+
+  # Dev Container
+  - nodev
+  - nosuid
+  - trixie
+{% endif %}
+{% if lang_python_enabled %}
+
+  # Python
+  - codz
+  - pycache
+  - pytest
+  - venv
+{% endif %}
 {% if lang_rust_enabled %}
 
   # Rust
@@ -54,22 +78,6 @@ ignoreWords:
   # Shell
   - errexit
   - pipefail
-  - scriptdir
-  - shellcheck
   - shopt
 {% endif %}
-{% if lang_python_enabled %}
 
-  # Python
-  - codz
-  - pycache
-  - pytest
-  - venv
-{% endif %}
-{% if dev_container_enabled %}
-
-  # Dev Container
-  - nodev
-  - nosuid
-  - trixie
-{% endif %}

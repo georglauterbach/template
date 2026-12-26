@@ -7,6 +7,9 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+  - docker
+  - python
+  - python-common
   - rust
   - bash
 
@@ -29,8 +32,8 @@ ignoreWords:
   # general technical terms
   - containerfile
   - containerfiles
-  - SCRIPTDIR
-  - shellcheck
+  - scriptdir  # here because they are in .editorconfig
+  - shellcheck # here because they are in .editorconfig
   - tmpfs
 
   # Rust
@@ -46,8 +49,6 @@ ignoreWords:
   # Shell
   - errexit
   - pipefail
-  - scriptdir
-  - shellcheck
   - shopt
 
   # Python
