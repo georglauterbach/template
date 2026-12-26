@@ -36,6 +36,8 @@ ignoreWords:
   # general technical terms
   - containerfile
   - containerfiles
+  - SCRIPTDIR
+  - shellcheck
   - tmpfs
 {% if lang_rust_enabled %}
 
@@ -45,6 +47,7 @@ ignoreWords:
   - lldb
   - rustc
   - rustdoc
+  - RUSTDOCFLAGS
   - rustfmt
   - rustup
 {% endif %}
@@ -53,4 +56,20 @@ ignoreWords:
   # Shell
   - pipefail
   - shopt
+  - errexit
+{% endif %}
+{% if lang_python_enabled %}
+
+  # Python
+  - codz
+  - pycache
+  - pytest
+  - venv
+{% endif %}
+{% if dev_container_enabled %}
+
+  # Dev Container
+  - nodev
+  - nosuid
+  - trixie
 {% endif %}

@@ -33,6 +33,7 @@ ignoreWords:
   - lldb
   - rustc
   - rustdoc
+  - RUSTDOCFLAGS
   - rustfmt
   - rustup
 

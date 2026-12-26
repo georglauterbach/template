@@ -1,5 +1,7 @@
 #! /usr/bin/env bash
 
+# Renders the template with different answers and checks the resulting projects
+
 set -eE -u -o pipefail
 shopt -s inherit_errexit
 
@@ -8,12 +10,14 @@ WORKDIR="$(mktemp -d)"
 readonly ROOT WORKDIR
 trap 'rm -rf "${WORKDIR}"' EXIT
 
-fail() {
+fail()
+{
   printf 'check_render: %s\n' "${*}" >&2
   exit 1
 }
 
-copy_template() {
+copy_template()
+{
   local dest="${1}"
   shift
 
@@ -21,21 +25,48 @@ copy_template() {
     || fail "copier copy failed for ${dest}"
 }
 
-assert_file() {
+assert_file()
+{
   local path="${1}"
   [[ -f "${path}" ]] || fail "missing file ${path}"
 }
 
-assert_contains() {
+assert_contains()
+{
   local path="${1}"
   local needle="${2}"
   grep -Fq "${needle}" "${path}" || fail "${path} does not contain: ${needle}"
 }
 
-assert_absent() {
+assert_absent()
+{
   local path="${1}"
   [[ ! -e "${path}" ]] || fail "unexpected path ${path}"
 }
+
+assert_rejected()
+{
+  local message="${1}"
+  shift
+
+  if copier copy --vcs-ref=HEAD --defaults --quiet \
+    --data project_description='A demo project' \
+    --data project_license= \
+    --data lang_rust_enabled=true \
+    "${@}" "${ROOT}" "${WORKDIR}/rejected" 2>"${WORKDIR}/rejected.err"; then
+    fail "expected copier to fail with: ${message}"
+  fi
+  assert_contains "${WORKDIR}/rejected.err" "${message}"
+}
+
+check_rust()
+(
+  cd "${1}"
+  cargo fmt --all --check
+  cargo clippy --quiet --workspace --all-targets --all-features -- -D warnings
+  RUSTDOCFLAGS='-D warnings' cargo doc --quiet --workspace --no-deps
+  cargo test --quiet --workspace --all-features
+)
 
 # GitHub + Rust + devcontainer
 copy_template "${WORKDIR}/github-rust" \
@@ -60,6 +91,8 @@ assert_file "${WORKDIR}/github-rust/src/main.rs"
 assert_file "${WORKDIR}/github-rust/src/lib.rs"
 assert_contains "${WORKDIR}/github-rust/Cargo.toml" 'repository = "https://github.com/georglauterbach/demo"'
 assert_contains "${WORKDIR}/github-rust/Cargo.toml" 'license = "MIT"'
+assert_file "${WORKDIR}/github-rust/.github/workflows/rust.yml"
+check_rust "${WORKDIR}/github-rust"
 
 python3 - "${WORKDIR}/github-rust/.devcontainer/devcontainer.json" <<'PY'
 import json
@@ -110,7 +143,7 @@ copy_template "${WORKDIR}/shell-sh" \
 assert_contains "${WORKDIR}/shell-sh/.editorconfig" 'shell_variant            = posix'
 assert_contains "${WORKDIR}/shell-sh/.gitattributes" '*.sh    text'
 
-# fish: no ShellCheck config
+# fish: no Bash diff driver for `*.sh`
 copy_template "${WORKDIR}/shell-fish" \
   --data project_name=demo \
   --data project_description='A demo project' \
@@ -125,10 +158,10 @@ copy_template "${WORKDIR}/shell-fish" \
 
 assert_contains "${WORKDIR}/shell-fish/.gitattributes" '*.sh    text'
 
-# Rust without a license
+# Rust without a license, with a description that needs escaping
 copy_template "${WORKDIR}/rust-no-license" \
   --data project_name=demo \
-  --data project_description='A demo project' \
+  --data project_description='A "demo" project with a \ and an 🦀' \
   --data project_license= \
   --data lang_python_enabled=false \
   --data lang_rust_enabled=true \
@@ -143,6 +176,7 @@ assert_file "${WORKDIR}/rust-no-license/src/main.rs"
 assert_absent "${WORKDIR}/rust-no-license/src/lib.rs"
 grep -q '^license' "${WORKDIR}/rust-no-license/Cargo.toml" \
   && fail 'empty license key should be omitted from Cargo.toml'
+check_rust "${WORKDIR}/rust-no-license"
 
 # Python: no Rust questions, still renders
 copy_template "${WORKDIR}/python" \
@@ -161,21 +195,13 @@ assert_contains "${WORKDIR}/python/AGENTS.md" '`README.md`'
 assert_absent "${WORKDIR}/python/Cargo.toml"
 
 # Neither binary nor library is rejected
-if copier copy --vcs-ref=HEAD --defaults --quiet \
+assert_rejected 'at least a binary or a library' \
   --data project_name=demo \
-  --data project_description='A demo project' \
-  --data project_license= \
-  --data lang_python_enabled=false \
-  --data lang_rust_enabled=true \
-  --data lang_shell_enabled=false \
-  --data lang_container_enabled=false \
-  --data git_ecosystem= \
-  --data dev_container_enabled=false \
   --data code_binary_enabled=false \
-  --data code_library_enabled=false \
-  "${ROOT}" "${WORKDIR}/rust-none" 2>"${WORKDIR}/rust-none.err"
-then
-  fail 'expected copier to reject a Rust project with neither binary nor library'
-fi
+  --data code_library_enabled=false
+
+# A name that is not a valid Cargo package name is rejected
+assert_rejected 'The name of a Rust project must' \
+  --data project_name='My Demo'
 
 printf 'check_render: ok\n'
