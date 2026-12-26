@@ -52,9 +52,17 @@ ignoreWords:
 
   # Python
   - codz
+  - lstrip
+  - pathlib
+  - pipx
   - pycache
   - pytest
+  - splitlines
+  - startswith
   - venv
+
+  # Jinja
+  - endfor
 
   # Dev Container
   - nodev
