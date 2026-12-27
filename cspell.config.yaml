@@ -39,6 +39,9 @@ ignoreWords:
   - nodev
   - nosuid
 
+  # Python
+  - docz
+
   # Rust
   - lldb
   - rustdocflags

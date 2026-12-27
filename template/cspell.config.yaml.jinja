@@ -9,6 +9,7 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+  - bash # `.editorconfig` always contains ShellCheck settings
 {% if lang_container_enabled %}
   - docker
 {% endif %}
@@ -19,9 +20,6 @@ dictionaries:
 {% if lang_rust_enabled %}
   - rust
   - rust-crates
-{% endif %}
-{% if lang_shell_enabled %}
-  - bash
 {% endif %}
 
 words:
@@ -49,6 +47,11 @@ ignoreWords:
   # Dev Container
   - nodev
   - nosuid
+{% endif %}
+{% if lang_python_enabled %}
+
+  # Python
+  - docz
 {% endif %}
 {% if lang_rust_enabled %}
 
