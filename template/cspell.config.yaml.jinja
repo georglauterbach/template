@@ -43,41 +43,17 @@ ignoreWords:
   # general technical terms
   - containerfile
   - containerfiles
-  - scriptdir  # here because they are in .editorconfig
-  - shellcheck # here because they are in .editorconfig
   - tmpfs
 {% if dev_container_enabled %}
 
   # Dev Container
   - nodev
   - nosuid
-  - trixie
-{% endif %}
-{% if lang_python_enabled %}
-
-  # Python
-  - codz
-  - pycache
-  - pytest
-  - venv
 {% endif %}
 {% if lang_rust_enabled %}
 
   # Rust
-  - Cargo
-  - clippy
   - lldb
-  - rustc
-  - rustdoc
-  - RUSTDOCFLAGS
-  - rustfmt
-  - rustup
+  - rustdocflags
+  - trixie
 {% endif %}
-{% if lang_shell_enabled %}
-
-  # Shell
-  - errexit
-  - pipefail
-  - shopt
-{% endif %}
-

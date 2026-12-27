@@ -11,6 +11,7 @@ dictionaries:
   - python
   - python-common
   - rust
+  - rust-crates
   - bash
 
 words:
@@ -32,40 +33,16 @@ ignoreWords:
   # general technical terms
   - containerfile
   - containerfiles
-  - scriptdir  # here because they are in .editorconfig
-  - shellcheck # here because they are in .editorconfig
   - tmpfs
-
-  # Rust
-  - Cargo
-  - clippy
-  - lldb
-  - rustc
-  - rustdoc
-  - RUSTDOCFLAGS
-  - rustfmt
-  - rustup
-
-  # Shell
-  - errexit
-  - pipefail
-  - shopt
-
-  # Python
-  - codz
-  - lstrip
-  - pathlib
-  - pipx
-  - pycache
-  - pytest
-  - splitlines
-  - startswith
-  - venv
-
-  # Jinja
-  - endfor
 
   # Dev Container
   - nodev
   - nosuid
+
+  # Rust
+  - lldb
+  - rustdocflags
   - trixie
+
+  # Jinja
+  - endfor
