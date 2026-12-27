@@ -9,12 +9,17 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+  - bash # `.editorconfig` always contains ShellCheck settings
+{% if lang_container_enabled %}
+  - docker
+{% endif %}
+{% if lang_python_enabled %}
+  - python
+  - python-common
+{% endif %}
 {% if lang_rust_enabled %}
   - rust
   - rust-crates
-{% endif %}
-{% if lang_shell_enabled %}
-  - bash
 {% endif %}
 
 words:
@@ -37,20 +42,21 @@ ignoreWords:
   - containerfile
   - containerfiles
   - tmpfs
+{% if dev_container_enabled %}
+
+  # Dev Container
+  - nodev
+  - nosuid
+{% endif %}
+{% if lang_python_enabled %}
+
+  # Python
+  - docz
+{% endif %}
 {% if lang_rust_enabled %}
 
   # Rust
-  - Cargo
-  - clippy
   - lldb
-  - rustc
-  - rustdoc
-  - rustfmt
-  - rustup
-{% endif %}
-{% if lang_shell_enabled %}
-
-  # Shell
-  - pipefail
-  - shopt
+  - rustdocflags
+  - trixie
 {% endif %}

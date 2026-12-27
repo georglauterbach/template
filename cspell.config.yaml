@@ -1,14 +1,17 @@
 ---
 version: '0.2'
 
-import: [ cspell.user.config.yaml ]
-
 ignorePaths: []
 
 dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
+  - docker
+  - python
+  - python-common
+  - rust
+  - rust-crates
   - bash
 
 words:
@@ -27,21 +30,22 @@ ignoreWords:
   - lauterbach
   - georglauterbach
 
-  # Rust
-  - Cargo
-  - clippy
-  - lldb
-  - rustc
-  - rustdoc
-  - rustfmt
-  - rustup
-
-  # Shell
-  - pipefail
-  - shopt
-  - errexit
-
   # general technical terms
   - containerfile
   - containerfiles
   - tmpfs
+
+  # Dev Container
+  - nodev
+  - nosuid
+
+  # Python
+  - docz
+
+  # Rust
+  - lldb
+  - rustdocflags
+  - trixie
+
+  # Jinja
+  - endfor

@@ -88,6 +88,8 @@ lang_rust_enabled:
   help: Will the project contain Rust?
   type: bool
   default: false
+  # the project name becomes the Cargo package name
+  validator: "{% if lang_rust_enabled and not (project_name | regex_search('^[A-Za-z_][A-Za-z0-9_-]*$')) %}The name of a Rust project must start with a letter or underscore and contain only ASCII letters, digits, `-` and `_`{% endif %}"
 
 lang_container_enabled:
   help: Will there be Containerfiles in this project?
@@ -138,6 +140,7 @@ dev_container_enabled:
   default: false
 
 dev_container_use_hermes:
-  help: Would you like to use use hermes (https://github.com/georglauterbach/hermes) in the Development Container (as a Development Container Feature)?
+  help: Would you like to use hermes (https://github.com/georglauterbach/hermes) in the Development Container (as a Development Container Feature)?
   type: bool
+  default: false
   when: "{{ dev_container_enabled }}"
